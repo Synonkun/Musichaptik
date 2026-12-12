@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MusicHaptic"
+rootProject.name = "MusicHaptik"
 include(":app")
