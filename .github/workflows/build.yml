@@ -1,13 +1,25 @@
-- name: Diagnose Gradle Project
-  run: |
-    echo "=== CURRENT DIRECTORY ==="
-    pwd
+name: Build APK
 
-    echo "=== PROJECT FILES ==="
-    ls -la
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
 
-    echo "=== GRADLE FILES ==="
-    find . -maxdepth 4 \( -name "build.gradle" -o -name "build.gradle.kts" -o -name "settings.gradle" -o -name "settings.gradle.kts" \)
-
-    echo "=== AVAILABLE TASKS ==="
-    gradle tasks --all --no-daemon
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MusicHaptic-debug
+          path: build/outputs/apk/debug/*.apk
